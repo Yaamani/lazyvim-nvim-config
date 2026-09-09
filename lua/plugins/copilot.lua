@@ -1,5 +1,6 @@
 return {
   "zbirenbaum/copilot.lua",
+  enabled = false,
   opts = function(_, opts)
     LazyVim.cmp.actions.ai_accept = function() end -- disable default accept action
     opts.suggestion.keymap = {

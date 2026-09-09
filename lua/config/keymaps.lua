@@ -86,6 +86,23 @@ if SudaEnabled then
   vim.api.nvim_set_keymap('v', '<C-s>', ':<C-u>SudaWrite<CR>', { noremap = true })
 end
 
+-- Minuet
+local minuet_actions = require("minuet.virtualtext").action
+vim.keymap.set("i", "<M-j>", function()
+  if minuet_actions.is_visible() then
+    minuet_actions.accept_line()
+    return ""
+  end
+  return "<esc><cmd>m .+1<cr>==gi"
+end, { desc = "Accept Minuet line or move down", expr = true, silent = true })
+vim.keymap.set("i", "<M-k>", function()
+  if minuet_actions.is_visible() then
+    minuet_actions.accept()
+    return ""
+  end
+  return "<esc><cmd>m .-2<cr>==gi"
+end, { desc = "Accept Minuet suggestion or move up", expr = true, silent = true })
+
 -- Windsurf (Codeium)
 -- Windsurf (Codeium)
 -- vim.keymap.set("i", "<M-k>", require("codeium.virtual_text").accept, { silent = true, expr = true, script = true, nowait = true })
