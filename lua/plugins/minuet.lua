@@ -4,10 +4,10 @@ return {
     provider = "openai_compatible",
     request_timeout = 2.5,
     throttle = 1500,
-    debounce = 600,
+    debounce = 300,
     virtualtext = {
-      -- Suggestions are requested manually with <M-]> to limit API usage.
-      auto_trigger_ft = {},
+      auto_trigger_ft = { "*" },
+      auto_trigger_ignore_ft = { "opencode" },
       keymap = {
         prev = "<M-[>",
         next = "<M-]>",
