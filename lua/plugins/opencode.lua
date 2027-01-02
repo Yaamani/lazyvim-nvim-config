@@ -2,7 +2,12 @@ return {
   {
     "sudo-tee/opencode.nvim",
     config = function()
-      require("opencode").setup({})
+      require("opencode").setup({
+        context = {
+          current_file = { enabled = false },
+          diagnostics = { enabled = false },
+        },
+      })
     end,
     dependencies = {
       {
